@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教育学原理 · 期末复习（提纲版 + 手写笔记版）</title>
+<style>
+:root{
+  --page:#f7f4ee; --card:#fdfbf7; --raised:#efe9df;
+  --hair:rgba(31,27,22,.10); --hair-strong:rgba(31,27,22,.18);
+  --ink:#1f1b16; --ink2:#5e554a; --muted:#7b7266;
+  --accent:#5e6ad2; --accent-soft:rgba(94,106,210,.10);
+  --red:#a61c1c;
+  --ff:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,monospace;
+  --r-card:12px; --r-ctl:8px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--ff);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button{font-family:inherit}
+.app{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:264px minmax(0,1fr)}
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:32px 20px 24px 24px;border-right:1px solid var(--hair)}
+.brand{font-size:17px;font-weight:700;line-height:1.4}
+.brand span{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+.side-progress{margin-top:24px;padding:12px 12px 14px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card)}
+.side-progress .num{font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.side-progress .num b{color:var(--ink);font-weight:700;font-size:18px}
+.meter{height:4px;border-radius:2px;background:var(--raised);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s cubic-bezier(.22,1,.36,1)}
+.toc{margin-top:24px;display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:var(--r-ctl);color:var(--ink2);text-decoration:none;font-size:14px;line-height:1.5}
+.toc a:hover{background:var(--raised);color:var(--ink)}
+.toc a.on{background:var(--accent-soft);color:var(--ink);font-weight:500}
+.toc a .c{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.side-foot{margin-top:24px;font-size:12px;color:var(--muted);line-height:1.7}
+.side-foot a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--hair-strong);display:inline-block}
+.main{padding:48px 40px 96px 40px;min-width:0}
+.hero{max-width:760px;padding-bottom:32px;border-bottom:1px solid var(--hair)}
+.kicker{font-size:13px;color:var(--muted)}
+.hero h1{font-size:38px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin-top:8px}
+.hero h1 span{color:var(--muted);font-weight:400;font-size:26px}
+.lede{margin-top:12px;font-size:15px;color:var(--ink2);max-width:640px}
+.tools{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{height:36px;padding:0 16px;border-radius:var(--r-ctl);border:1px solid var(--hair-strong);background:var(--card);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}
+.btn:hover{background:var(--raised)}
+.btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{height:36px;flex:1 1 200px;max-width:280px;padding:0 12px;border-radius:var(--r-ctl);border:1px solid var(--hair-strong);background:var(--card);color:var(--ink);font-size:14px;font-family:inherit}
+.search::placeholder{color:var(--muted)}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chapter{max-width:760px;margin-top:56px}
+.ch-head{display:flex;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--hair)}
+.ch-no{font-family:var(--mono);font-size:13px;color:var(--muted);flex:none;letter-spacing:.02em}
+.ch-head h2{font-size:22px;font-weight:700;line-height:1.4;flex:1}
+.ch-meta{font-size:12px;color:var(--muted);flex:none}
+.pts{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.pt{display:flex;gap:12px;padding:16px 20px 16px 16px;background:var(--card);border:1px solid var(--hair);border-radius:var(--r-card);transition:border-color .15s ease}
+.pt:hover{border-color:var(--hair-strong)}
+.pt.done{border-color:rgba(94,106,210,.35)}
+.dot{flex:none;width:22px;height:22px;margin-top:2px;padding:0;border-radius:50%;border:1.5px solid var(--hair-strong);background:transparent;cursor:pointer;position:relative;transition:background .15s ease,border-color .15s ease}
+.dot:hover{border-color:var(--accent)}
+.pt.done .dot{background:var(--accent);border-color:var(--accent)}
+.pt.done .dot::after{content:"";position:absolute;left:6px;top:5px;width:7px;height:4px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg)}
+.body{min-width:0;flex:1}
+.pt h3{font-size:16px;font-weight:700;line-height:1.55;color:var(--ink)}
+.pt .txt{margin-top:4px;font-size:15px;line-height:1.7;color:var(--ink2)}
+.pt .txt strong{color:var(--ink);font-weight:500}
+.rows{margin-top:6px;display:flex;flex-direction:column;gap:2px}
+.rows li{position:relative;padding-left:14px;font-size:15px;line-height:1.7;color:var(--ink2)}
+.rows li::before{content:"";position:absolute;left:2px;top:11px;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+.rows b{color:var(--ink);font-weight:500}
+.star{color:var(--red);font-size:12px;font-weight:400;margin-left:6px;vertical-align:.15em}
+.note{margin-top:8px;font-size:13px;color:var(--red);background:rgba(166,28,28,.05);border-left:3px solid var(--red);padding:5px 9px;border-radius:0 4px 4px 0}
+body.quiz .pt:not(.open) .body{filter:blur(5px);opacity:.55;cursor:pointer;user-select:none}
+body.quiz .pt:not(.open) .dot{opacity:.45}
+body.quiz .pt.open .body{filter:none;opacity:1}
+.empty{display:none;margin-top:40px;font-size:14px;color:var(--muted)}
+.no-result .empty{display:block}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;overflow:visible;padding:20px 20px 16px;border-right:0;border-bottom:1px solid var(--hair)}
+  .toc{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}
+  .toc a{white-space:nowrap}
+  .toc a .c{display:none}
+  .side-progress{margin-top:16px}
+  .side-foot{display:none}
+  .main{padding:32px 20px 72px}
+  .hero h1{font-size:30px}
+  .chapter{margin-top:40px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .side,.tools,.empty{display:none}
+  .app{display:block;max-width:none}
+  .main{padding:0}
+  .hero{border-bottom:1px solid #ccc;padding-bottom:12px}
+  .chapter{margin-top:24px}
+  .pt{break-inside:avoid;border:0;border-bottom:1px solid #ddd;border-radius:0;padding:8px 0;background:#fff}
+  body.quiz .pt .body{filter:none;opacity:1}
+  .pt.done .dot{background:#fff;border-color:#999}
+  .pt.done .dot::after{display:none}
+}
+
+.decks{margin-top:18px;display:flex;flex-direction:column;gap:6px}
+.deck-btn{padding:8px 10px;border-radius:var(--r-ctl);border:1px solid var(--hair-strong);background:var(--card);color:var(--ink);font-size:13px;font-weight:500;line-height:1.4;text-align:left;cursor:pointer}
+.deck-btn:hover{background:var(--raised)}
+.deck-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.deck-btn small{display:block;font-weight:400;font-size:11px;opacity:.75;margin-top:1px}
+.deck{display:none}
+.deck.on{display:block}
+.deck-note{max-width:760px;margin-top:20px;padding:10px 14px;border-radius:var(--r-card);background:var(--accent-soft);border:1px solid rgba(94,106,210,.18);font-size:13px;color:var(--ink2);line-height:1.7}
+@media (max-width:900px){.decks{flex-direction:row}.deck-btn{flex:1;text-align:center}}
+@media print{.decks{display:none}.deck{display:none}.deck.on{display:block}}
+</style>
+</head>
+<body class="deck-notes">
+<div class="app">
+  <aside class="side">
+    <div class="brand">教育学原理<span>期末复习 · 提纲版 + 手写笔记版</span></div>
+    <div class="decks" id="decks">
+      <button class="deck-btn" data-deck="review" type="button">① 提纲整理版<small>绪论～第九章 · 51 条</small></button>
+      <button class="deck-btn" data-deck="notes" type="button">② 手写笔记 + 提纲校正版<small>9 章 + 课件提纲页 · 55 条</small></button>
+    </div>
+    <div class="side-progress">
+      <div class="num">已掌握 <b id="doneN">0</b> / <span id="allN">0</span></div>
+      <div class="meter"><i id="meterFill"></i></div>
+    </div>
+    <nav class="toc" id="toc" aria-label="章节"></nav>
+    <div class="side-foot">先遮挡自测，再点圆点记已掌握。勾选只存在本机浏览器。 ☆越多越重点。<br><a href="notes/review-notes.docx">下载打印版 Word</a></div>
+  </aside>
+  <main class="main">
+    <header class="hero">
+      <p class="kicker">丽江师范学院 · 教师教育公共课 · 教育学原理期末复习</p>
+      <h1>教育学原理<span>　期末复习</span></h1>
+      <p class="lede">两个版本合在一个站：<b>① 提纲整理版</b>（绪论 + 第一～九章完整知识框架，51 条）和 <b>② 手写笔记 + 提纲校正版</b>（7 张手写笔记 + 印刷课件提纲页校正，55 条，含教材补全的智育/体育/美育与第 7 张手写页）。左侧切换版本；每版独立记进度。</p>
+      <div class="tools">
+        <button class="btn" id="quizBtn" aria-pressed="false">遮挡自测</button>
+        <button class="btn" id="resetBtn">清空本版勾选</button>
+        <input class="search" id="q" type="search" placeholder="搜要点，如：素质教育、教学原则">
+      </div>
+    </header>
+    <div class="deck" id="deck-review" data-deck="review">
+      <p class="deck-note">版本 ① 提纲整理版：按课堂提纲知识点整理排成绪论 + 第一～九章，覆盖章目更全（含绪论、第四章立德树人、教育目的社会基础等）。</p>
+<section class="chapter" id="rc0" data-no="绪论" data-title="教育学及其发展">
+      <div class="ch-head"><span class="ch-no">绪论</span><h2>教育学及其发展</h2><span class="ch-meta">7 条</span></div>
+      <div class="pts">
+        <article class="pt" data-id="rc0-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育学是什么</h3><p class="txt">研究人类教育活动及其内在规律的科学。它以人的教育活动为研究对象，侧重探讨教育的基本规律、基本原理和基本方法。</p></div></article>
+        <article class="pt" data-id="rc0-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>研究对象的重心</h3><p class="txt">个体层次上的教育活动最具体、最基本；学校教育是教育学最主要的研究对象，研究得最详细、最深入，也最专门化、最典型，但并非唯一对象。</p></div></article>
+        <article class="pt" data-id="rc0-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育规律的探索路径</h3><p class="txt">教育经验 → 教育思想 → 教育学 → 教育科学的学科素养。</p></div></article>
+        <article class="pt" data-id="rc0-4"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>独立学科的形成</h3><p class="txt">伴随近现代形态的学校教育，形成于17世纪的欧洲。教育学建立在经验之上，经理论化、系统化和科学化之后才成为一门独立的科学。</p></div></article>
+        <article class="pt" data-id="rc0-5"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>赫尔巴特与《普通教育学》</h3><p class="txt">1806年出版，标志教育学进入科学化时期，学界一般把它作为现代意义上科学教育学的开端，即教育学诞生的标志。</p></div></article>
+        <article class="pt" data-id="rc0-6"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>科学性的三个判据</h3><ul class="rows"><li>基本方式与路径：<b>以科学事实为基础的理性和逻辑</b>。</li><li>判断结论是否科学：看能否解决实际教育问题，或解释问题的成因。</li><li>教育科学研究活动本身是客观的、中立的。</li></ul></div></article>
+        <article class="pt" data-id="rc0-7"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>发展趋势</h3><p class="txt">多方面、多领域、多维度，丰富而复杂；当代教育学仍处于科学化发展时期，<strong>科学化仍是根本趋势</strong>。</p></div></article>
+      </div>
+    </section>
+<section class="chapter" id="rc1" data-no="01" data-title="教育及其本质">
+      <div class="ch-head"><span class="ch-no">01</span><h2>教育及其本质</h2><span class="ch-meta">7 条</span></div>
+      <div class="pts">
+        <article class="pt" data-id="rc1-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育起源的三种观点</h3><ul class="rows"><li><b>生物起源论</b>：源于动物界各类动物的生存本能活动；代表人物勒图尔诺（法）、沛西·能（英）；教育是生物现象，是按生物学规律进行的本能传授。</li><li><b>心理起源论</b>：源于儿童对成人无意识的模仿；代表人物孟禄（美）；依据原始社会没有学校、教师、教材的史实推断。</li><li><b>劳动起源论</b>：历史唯物主义，教育是社会现象，源于劳动，源于劳动中人的生产需要和发展需要的辩证统一；多数学者认同。</li></ul></div></article>
+        <article class="pt" data-id="rc1-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>近现代社会的教育（6条）</h3><p class="txt">①培养全面发展的人由理想走向实践；②教育与生产劳动相结合日趋密切；③教育普及制度化，形式、手段多样化；④教育实施的法制化与民主化；⑤人文教育与科学教育携手并进；⑥教育日益显示出开放性和整体性。</p></div></article>
+        <article class="pt" data-id="rc1-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>当代世界教育发展趋势（5条）</h3><p class="txt">①教育全民化（一个都不能少）；②教育现代化；③教育国际化；④教育终身化；⑤教育信息化。</p></div></article>
+        <article class="pt" data-id="rc1-4"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育的概念与本质</h3><p class="txt">概念有广义和狭义之分；教育的本质是<strong>培养人的活动</strong>。</p></div></article>
+        <article class="pt" data-id="rc1-5"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育的四个基本要素</h3><ul class="rows"><li><b>教育者</b>——教的主体。</li><li><b>学习者</b>——学的主体。</li><li><b>教育内容</b>——师生共同认识的客体。</li><li><b>教育手段</b>——教育活动的基本条件。</li></ul></div></article>
+        <article class="pt" data-id="rc1-6"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育的主要形态（三种划分）</h3><ul class="rows"><li>按规范程度：正规教育与非正规教育。</li><li>按在时空中存在的形态：实体教育与虚拟教育。</li><li>按存在范围：社会教育、家庭教育与学校教育。</li></ul></div></article>
+        <article class="pt" data-id="rc1-7"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>正规教育的特点</h3><p class="txt">有一定的入学条件和规定的毕业标准，特点是统一性、连续性、标准化和制度化。</p></div></article>
+      </div>
+    </section>
+<section class="chapter" id="rc2" data-no="02" data-title="教育与社会发展">
+      <div class="ch-head"><span class="ch-no">02</span><h2>教育与社会发展</h2><span class="ch-meta">3 条</span></div>
+      <div class="pts">
+        <article class="pt" data-id="rc2-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>社会对教育发展的影响</h3><p class="txt">生产力、政治、人口、文化四方面。生产力制约规模、速度与结构；政治制度影响领导权、受教育权与教育目的性质；人口数量、结构与质量影响教育发展；文化影响目的、内容与方法。</p></div></article>
+        <article class="pt" data-id="rc2-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育对社会发展的促进功能</h3><p class="txt">经济功能、政治功能、人口功能、文化功能。</p></div></article>
+        <article class="pt" data-id="rc2-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育在现代化建设中的地位与作用</h3><p class="txt">具有基础性、先导性和全局性作用，必须坚持教育优先发展。</p></div></article>
+      </div>
+    </section>
+<section class="chapter" id="rc3" data-no="03" data-title="教育与人的发展">
+      <div class="ch-head"><span class="ch-no">03</span><h2>教育与人的发展</h2><span class="ch-meta">7 条</span></div>
+      <div class="pts">
+        <article class="pt" data-id="rc3-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>身心发展的六大特征与教育要求</h3><ul class="rows"><li><b>顺序性</b>→ 循序渐进。</li><li><b>阶段性</b>→ 不凌节而施，不搞“一刀切”。</li><li><b>差异性</b>→ 因材施教。</li><li><b>不平衡性</b>→ 抓住关键期。</li><li><b>互补性</b>→ 长善救失（尺有所短，寸有所长）。</li><li><b>整体性</b>→ 促进全面发展（牵一发而动全身）。</li></ul></div></article>
+        <article class="pt" data-id="rc3-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>个体因素有哪些</h3><p class="txt">遗传因素（物质前提）、成熟、后天获得性素质、自我意识和主观能动性。</p></div></article>
+        <article class="pt" data-id="rc3-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>外部环境因素的作用</h3><p class="txt">①为人的发展提供条件和可能性；②影响有自发的和自觉的、积极的和消极的；③影响具有个体差异性，并与个体发展水平有关。</p></div></article>
+        <article class="pt" data-id="rc3-4"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>实践活动的作用</h3><p class="txt">①人通过实践活动得以发展；②使潜在的、可能的因素转化为现实性；③有效影响取决于活动的组织程度和人的自觉性。</p></div></article>
+        <article class="pt" data-id="rc3-5"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>学校教育的特殊性与独特价值</h3><ul class="rows"><li>特殊性：教育主体、教育环境、学校活动。</li><li>独特价值：①引导发展方向，作出符合社会要求的规范；②加速个体发展；③开发特殊才能、发展个性；④唤醒生命的自觉意识，为个体生命发展奠基。</li></ul></div></article>
+        <article class="pt" data-id="rc3-6"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育促进个体社会化</h3><p class="txt">①形成社会价值观；②完善自我观念；③掌握社会技能；④塑造社会角色。</p></div></article>
+        <article class="pt" data-id="rc3-7"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>“育人为本”的内涵与要求</h3><ul class="rows"><li>内涵：以人为出发点；以促进人的发展为根本职能；是教育工作的根本要求。</li><li>要求：①把立德树人作为根本任务，发展素质教育；②坚持全面发展，能力为重；③面向全体，关心每个学生，尊重个性和承认差别；④以满足人民群众需要为根本，办好人民满意的教育。</li></ul></div></article>
+      </div>
+    </section>
+<section class="chapter" id="rc4" data-no="04" data-title="教育目的">
+      <div class="ch-head"><span class="ch-no">04</span><h2>教育目的</h2><span class="ch-meta">6 条</span></div>
+      <div class="pts">
+        <article class="pt" data-id="rc4-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>内涵与功能</h3><p class="txt">对培养人的期待和要求，即通过教育能培养什么样的人。功能：定向、调控、激励、评价。</p></div></article>
+        <article class="pt" data-id="rc4-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>层次结构</h3><p class="txt">国家教育目的 → 各级各类学校培养目标 → 课程目标 → 教学目标。</p></div></article>
+        <article class="pt" data-id="rc4-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>社会基础（四个制约）</h3><p class="txt">受社会交往范围、社会生产力发展水平、社会政治制度、社会文化传统制约。</p></div></article>
+        <article class="pt" data-id="rc4-4"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>理论基础与基本要求（大题）</h3><ul class="rows"><li>理论基础：马克思主义关于人的全面发展学说。</li><li>基本要求：①坚持人才培养的社会主义性质；②培养德、智、体、美、劳全面发展的人才；③坚持教育与生产劳动和社会实践相结合；④根据不同时期社会发展的要求，突出强调某些方面的素质。</li></ul></div></article>
+        <article class="pt" data-id="rc4-5"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>立德树人：意义与核心要义</h3><ul class="rows"><li>十八大报告把立德树人作为教育的根本任务（新中国成立前多以“教育宗旨”表述）。</li><li>意义：①教育本质的反映；②对我国教育传统的守正创新；③马克思主义人的全面发展学说的中国化时代化；④新时代教育改革与发展的行动指南。</li><li>立什么德：坚守社会主义远大理想和中国特色社会主义共同理想；践行社会主义核心价值观；传承中华优秀传统美德；厚植爱国主义情怀；铸牢中华民族共同体意识。</li><li>树什么人：社会主义建设者和接班人；德智体美劳全面发展的人；担当民族复兴大任的时代新人。</li></ul></div></article>
+        <article class="pt" data-id="rc4-6"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>学校、家庭、社会协同育人机制</h3><ul class="rows"><li><b>学校主导</b>：课程育人、学科育人、文化育人、活动育人、管理育人、全员育人。</li><li><b>家庭奠基</b>：增强育人意识，注重家教；建立联合机制，加强家庭教育指导。</li><li><b>社会支持</b>：确立自觉教育意识，构建共育机制；发挥道德教育阵地作用；开展社会文明实践活动；建立健康网络空间。</li><li><b>衔接</b>：以学校为主导，家庭、社会与学校有机衔接。</li></ul></div></article>
+      </div>
+    </section>
+<section class="chapter" id="rc5" data-no="05" data-title="人的全面发展教育">
+      <div class="ch-head"><span class="ch-no">05</span><h2>人的全面发展教育</h2><span class="ch-meta">2 条</span></div>
+      <div class="pts">
+        <article class="pt" data-id="rc5-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>德育的内容（7条）</h3><p class="txt">①世界观、人生观、价值观教育；②爱国主义、集体主义和社会主义教育；③社会主义公民意识教育；④理想信念教育；⑤道德教育；⑥民主法治教育；⑦民族教育、时代精神和中华优秀传统文化教育。</p></div></article>
+        <article class="pt" data-id="rc5-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>智育、体育、美育</h3><ul class='rows'><li><b>智育</b>：授予系统科学文化知识、技能，发展智力和与学习有关的非认知因素。目标：传授基本知识和基本技能；发展智力；培养实践能力；培养创新精神。</li><li><b>体育</b>：授予体育基础知识和技能，发展体力、增强体质。目标：获得体育基础知识和技能，形成参与体育活动的态度和行为；增进身体健康；提高心理健康水平；增强社会适应能力、培养良好品行。内容：运动参与；运动技能；身体健康；心理健康；社会适应。</li><li><b>美育</b>：培养正确审美观，发展感受美、鉴赏美、创造美的能力。目标：树立正确审美观点、提高审美能力；培养健康审美情趣、陶冶高尚道德情操；激发想象力和创新精神、培养表现美和创造美的能力。内容：艺术美；社会美；科学美；自然美。</li><li>五育地位：德育是灵魂与统帅；智育是前提和支持；体育是物质基础；美育是动力。</li></ul></div></article>
+      </div>
+    </section>
+<section class="chapter" id="rc7" data-no="07" data-title="课程">
+      <div class="ch-head"><span class="ch-no">07</span><h2>课程</h2><span class="ch-meta">2 条</span></div>
+      <div class="pts">
+        <article class="pt" data-id="rc7-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>课程的类型（四对）</h3><p class="txt">①学科课程与经验课程；②分科课程与综合课程；③必修课程与选修课程；④显性课程与隐性课程。</p></div></article>
+        <article class="pt" data-id="rc7-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>第八次课程改革</h3><p class="txt">在新中国成立之后展开。</p></div></article>
+      </div>
+    </section>
+<section class="chapter" id="rc8" data-no="08" data-title="教学">
+      <div class="ch-head"><span class="ch-no">08</span><h2>教学</h2><span class="ch-meta">10 条</span></div>
+      <div class="pts">
+        <article class="pt" data-id="rc8-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学的主要作用</h3><p class="txt">①促进学生全面发展的基本途径（道德品质、智力、身体）；②提高学习教育质量的有效途径；③推动社会发展的重要手段。</p></div></article>
+        <article class="pt" data-id="rc8-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学的基本任务</h3><p class="txt">①培养良好的思想道德；②掌握基础知识和基本技能；③提高身体健康水平；④培养良好的审美情趣；⑤获得践行劳动教育的本领。</p></div></article>
+        <article class="pt" data-id="rc8-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>三个最基本的教学要素</h3><p class="txt">教师、学生和教学内容。</p></div></article>
+        <article class="pt" data-id="rc8-4"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学的基本规律（4条）</h3><p class="txt">①教与学的辩证统一；②直接知识与间接知识相结合；③掌握知识与提高思想觉悟相统一；④掌握知识与提高能力相统一。</p></div></article>
+        <article class="pt" data-id="rc8-5"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学原则（4条）</h3><p class="txt">①方向性原则；②循序渐进原则；③因材施教原则；④伦理性原则。</p></div></article>
+        <article class="pt" data-id="rc8-6"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学目标设计的依据</h3><p class="txt">学生发展、教师自身的情况、教学内容和社会需求。</p></div></article>
+        <article class="pt" data-id="rc8-7"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学工作的五个基本环节</h3><ul class="rows"><li><b>备课</b>：备课程标准与备教材（用教材而不是教教材）；备学生与备教师；备教法与备学法。</li><li><b>上课</b>：明确教学目标；用教科书而不是教教科书；建立民主、平等的师生关系；注重生成性。</li><li><b>布置与批改作业</b>。</li><li><b>课外辅导</b>。</li><li><b>学业成绩评定</b>。</li></ul></div></article>
+        <article class="pt" data-id="rc8-8"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学方法与教学组织形式</h3><ul class="rows"><li><b>常用方法（9种）</b>：讲授法、问答法、讨论法、练习法、演示法、实验法、读书指导法、情景教学法、探究教学法。</li><li><b>组织形式的选择依据</b>：教学内容；课程的性质与结构；师生比；物质资源状况和教学技术的进步。</li><li><b>组织形式（6类）</b>：班级授课制、个别教学、复式教学、现场教学、分组教学、走班制。</li></ul></div></article>
+        <article class="pt" data-id="rc8-9"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学评价：五种划分与四个功能</h3><ul class="rows"><li>按主体：他评、自评。</li><li>按标准：相对评价、绝对评价、个体内差异评价。</li><li>按作用：诊断性、形成性、终结性评价。</li><li>按对象：教材评价、教师评价、学生学习评价。</li><li>按方法：定性评价、定量评价。</li><li>功能：导向、诊断、反馈、管理。</li></ul></div></article>
+        <article class="pt" data-id="rc8-10"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学改革趋势（国内与世界）</h3><ul class="rows"><li><b>我国</b>：①目标从“双基”走向“三维目标”“核心素养”；②组织形式从“单一”走向“多样化”；③评价“关注目标”与“关注价值”并重；④方法从“灌输接受”为主走向“探究实践＋启发”为主。</li><li><b>世界</b>：①关注核心素养与关键能力；②小班化与分层教学；③新增案例、项目、行动导向、模拟、交际教学法；④信息技术带来的云课堂、智慧课堂、翻转课堂。</li></ul></div></article>
+      </div>
+    </section>
+<section class="chapter" id="rc9" data-no="09" data-title="教师与学生">
+      <div class="ch-head"><span class="ch-no">09</span><h2>教师与学生 <span class="ch-meta">重点</span></h2><span class="ch-meta">7 条</span></div>
+      <div class="pts">
+        <article class="pt" data-id="rc9-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教师职业：三阶段、五特点、四意义</h3><ul class="rows"><li><b>三阶段</b>：从兼职到专职，职业产生；从专职到专业，专业地位确立；从数量到质量，专业发展运动兴盛。</li><li><b>特点</b>：价值性、伦理性、复杂性、教育性、创造性。</li><li><b>意义</b>：传播人类文明；传递社会价值；开发学生潜能；升华人生价值。</li></ul></div></article>
+        <article class="pt" data-id="rc9-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教师的五种角色</h3><p class="txt">学生发展的引导者；知识体系的组织者；共生关系的对话者；教育教学的研究者；不断发展的学习者。</p></div></article>
+        <article class="pt" data-id="rc9-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育家精神（6条）</h3><p class="txt">①心有大我、至诚报国的理想信念；②言为士则、行为世范的道德情操；③启智润心、因材施教的育人智慧；④勤学笃行、求是创新的躬耕态度；⑤乐教爱生、甘于奉献的仁爱之心；⑥胸怀天下、以文化人的弘道追求。</p></div></article>
+        <article class="pt" data-id="rc9-4"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>师生关系：特点与标准</h3><ul class="rows"><li><b>特点</b>：教育教学中是主导与主体的关系；人格上是平等的关系；社会道德教育和心理层面相互影响。</li><li><b>标准</b>：尊师爱生、相互配合；民主平等、和谐融洽；合作共享、共同成长。</li></ul></div></article>
+        <article class="pt" data-id="rc9-5"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>建立良好师生关系的方法</h3><p class="txt">①了解和研究学生；②树立正确的学生观；③热爱、尊重学生；④不断提高自我修养，健全人格。</p></div></article>
+        <article class="pt" data-id="rc9-6"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>正确的学生观</h3><p class="txt">学生是自我发展的主体；学生是发展着的个体；学生应当获得全面的发展；学生发展应当个性化。</p></div></article>
+        <article class="pt" data-id="rc9-7"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>学生的四项权利</h3><p class="txt">受教育权；平等权；人身安全与隐私权；申诉权。</p></div></article>
+      </div>
+    </section>
+    </div>
+    <div class="deck" id="deck-notes" data-deck="notes">
+      <p class="deck-note">版本 ② 手写笔记 + 提纲校正版：以 7 张手写笔记为底，按印刷课件提纲页校正（德育 7 条、教学方法 9 种、教学规律 4 条、伦理性原则等）；智育、体育、美育按教材补全；附课件提纲页对照与说明。</p>
+<section class="chapter" id="c0" data-no="01" data-title="教育及其本质"><div class="ch-head"><span class="ch-no">01</span><h2>教育及其本质</h2><span class="ch-meta">4 条</span></div><div class="pts"><article class="pt" data-id="c0-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>当代世界教育发展趋势<span class="star">☆</span></h3><ul class='rows'><li>全民化</li><li>现代化</li><li>国际化</li><li>终身化</li><li>信息化</li></ul></div></article><article class="pt" data-id="c0-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育的本质</h3><p class='txt'>教育是<strong>培养人的活动</strong>。</p></div></article><article class="pt" data-id="c0-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育的基本要素<span class="star">☆</span></h3><ul class='rows'><li><b>教育者</b>——教的主体。</li><li><b>学习者</b>——学的主体。</li><li><b>教育内容</b>——客体。</li><li><b>教育手段</b>——条件。</li></ul></div></article><article class="pt" data-id="c0-4"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育的主要形态<span class="star">☆</span></h3><ul class='rows'><li>正规教育 与 非正规教育</li><li>实体教育 与 虚拟教育</li><li>社会教育、家庭教育 与 学校教育</li></ul></div></article></div></section>
+<section class="chapter" id="c1" data-no="02" data-title="教育与社会发展"><div class="ch-head"><span class="ch-no">02</span><h2>教育与社会发展</h2><span class="ch-meta">2 条</span></div><div class="pts"><article class="pt" data-id="c1-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>社会发展对教育的影响（P162）</h3><p class='txt'>四个方面：<strong>生产、政治、人口、文化</strong>。</p><p class='txt'>注意：这里用「生产」；「教育对社会发展的促进功能」里对应的是「经济」，别混。</p></div></article><article class="pt" data-id="c1-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育对社会发展的促进功能<span class="star">☆</span></h3><ul class='rows'><li><b>①经济功能</b>：提高劳动者素质；推动科技发展；提高劳动生产率。</li><li><b>②政治功能</b>：维护社会政治稳定；培养社会政治人才；提高社会政治文明水平；促进社会政治变革。</li><li><b>③人口功能</b>：调控人口数量的重要手段；提高人口素质的重要途径；使人口结构趋于合理；有利于人口流动和迁移。</li><li><b>④文化功能</b>：促进文化传承；文化选择；文化交流；文化创新。</li></ul></div></article></div></section>
+<section class="chapter" id="c2" data-no="03" data-title="教育与人的发展"><div class="ch-head"><span class="ch-no">03</span><h2>教育与人的发展</h2><span class="ch-meta">5 条</span></div><div class="pts"><article class="pt" data-id="c2-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>人的发展特征（P89）<span class="star">☆☆</span></h3><ul class='rows'><li><b>整体性</b> → 全面发展</li><li><b>顺序性</b> → 循序渐进</li><li><b>阶段性</b> → 不搞一刀切</li><li><b>差异性</b> → 因材施教</li><li><b>不平衡性</b> → 关键期</li><li><b>互补性</b> → 尺有所短，寸有所长</li></ul></div></article><article class="pt" data-id="c2-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>发展素质教育的内涵（P118）<span class="star">☆☆☆</span></h3><ul class='rows'><li>素质教育以提高<strong>国民素质</strong>为目的。</li><li>素质教育是面向<strong>全体学生</strong>的教育。</li><li>素质教育是<strong>全面性、主体性和可持续性</strong>的教育。</li><li>素质教育是促进学生<strong>个性发展</strong>的教育。</li><li>素质教育要着力提高学生的<strong>社会责任感、创新精神和实践能力</strong>。</li></ul></div></article><article class="pt" data-id="c2-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育促进个体社会化的表现<span class="star">☆</span></h3><ul class='rows'><li>形成社会价值观</li><li>完善自我观念</li><li>掌握社会技能</li><li>塑造社会角色</li></ul></div></article><article class="pt" data-id="c2-4"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育促进个体个性化的表现<span class="star">☆</span></h3><ul class='rows'><li>唤醒人的生命自觉</li><li>尊重个体的差异性和独特性</li><li>促进个性和创造性的发展</li></ul></div></article><article class="pt" data-id="c2-5"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育促进个体发展的条件</h3><ul class='rows'><li><b>坚持「育人为本」</b>：以人为本为出发点；以促进人的发展为本根；以「育人为本」为教育工作的根本要求。</li><li><b>发挥学生的主体作用</b>：确立学生在教育活动中的主体地位；把发展的主动权还给学生；发展学生的主体性。</li><li><b>发展素质教育</b>。</li></ul></div></article></div></section>
+<section class="chapter" id="c3" data-no="04" data-title="教育目的"><div class="ch-head"><span class="ch-no">04</span><h2>教育目的</h2><span class="ch-meta">5 条</span></div><div class="pts"><article class="pt" data-id="c3-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育目的的作用<span class="star">☆☆</span></h3><ul class='rows'><li>导向作用</li><li>激励作用</li><li>评价作用</li><li>调控作用</li></ul></div></article><article class="pt" data-id="c3-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育目的的层次结构<span class="star">☆☆</span></h3><p class='txt'><strong>教育目的 → 培养目标 → 课程目标 → 教学目标</strong>（由高到低）。</p></div></article><article class="pt" data-id="c3-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教育与生产劳动相结合<span class="star">☆☆</span></h3><p class='txt'>教育与生产劳动相结合，是造就全面发展的人的<strong>唯一方法</strong>（马克思）。</p></div></article><article class="pt" data-id="c3-4"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>我国教育目的的基本要求<span class="star">☆☆</span></h3><ul class='rows'><li>坚持人才培养的<strong>社会主义性质</strong>。</li><li>培养<strong>德智体美劳全面发展</strong>的人才。</li><li>坚持教育与<strong>生产劳动和社会实践</strong>相结合。</li><li>根据不同时期社会发展的要求，<strong>突出强调某些方面的素质</strong>。</li></ul></div></article><article class="pt" data-id="c3-5"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>怎样立德树人<span class="star">☆</span></h3><ul class='rows'><li><b>学校</b>：发挥对立德树人的<strong>主导</strong>作用。</li><li><b>家庭</b>：发挥对立德树人的<strong>奠基</strong>作用。</li><li><b>社会</b>：发挥对立德树人的<strong>支持</strong>作用。</li><li>建立以学校为主导、家庭、社会与学校有机衔接的<strong>协同育人机制</strong>。</li></ul></div></article></div></section>
+<section class="chapter" id="c4" data-no="05" data-title="人的全面发展教育"><div class="ch-head"><span class="ch-no">05</span><h2>人的全面发展教育</h2><span class="ch-meta">4 条</span></div><div class="pts"><article class="pt" data-id="c4-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>德育的内容（以课件提纲为准 · 7 条）</h3><ul class='rows'><li>①世界观、人生观、价值观教育</li><li>②爱国主义、集体主义和社会主义教育</li><li>③社会主义公民意识教育</li><li>④理想信念教育</li><li>⑤道德教育</li><li>⑥民主法治教育</li><li>⑦民族教育、时代精神和中华优秀传统文化教育</li></ul><p class='note'>手写笔记另列了 8 条（含社会主义核心价值观、品德修养、生态文明、心理健康教育），与提纲不一致，已按你的要求以提纲为准。</p></div></article><article class="pt" data-id="c4-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>智育（教材补全）</h3><p class='txt'><b>内涵</b>：授予学生系统的科学文化知识、技能，发展学生智力和与学习有关的非认知因素的教育。</p><ul class='rows'><li><b>目标</b>：①传授基本知识和基本技能 ②发展智力 ③培养实践能力 ④培养创新精神</li><li><b>内容</b>：科学文化基础知识与基本技能；智力与能力（观察、记忆、想象、思维、创造）；实践能力与创新精神；非认知因素（学习品质、学习习惯、热爱科学的精神）</li></ul><p class='note'>提纲对三育未展开，按教材补全（智育内容为通行表述归纳，建议再翻书核一眼）。</p></div></article><article class="pt" data-id="c4-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>体育（教材补全）</h3><p class='txt'><b>内涵</b>：授予学生体育的基础知识和技能，发展体力、增强体质、培养良好品德与意志的教育。</p><ul class='rows'><li><b>目标</b>：①获得体育的基础知识和技能，形成参与体育活动的态度和行为 ②增进身体健康 ③提高心理健康水平 ④增强社会适应能力，培养良好品行</li><li><b>内容</b>：运动参与；运动技能；身体健康；心理健康；社会适应</li></ul></div></article><article class="pt" data-id="c4-4"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>美育（教材补全）</h3><p class='txt'><b>内涵</b>：培养学生正确的审美观，发展感受美、鉴赏美、创造美的能力，培养高尚情操与文明素养的教育。</p><ul class='rows'><li><b>目标</b>：①树立正确的审美观点，提高审美能力 ②培养健康的审美情趣，陶冶高尚的道德情操 ③激发想象力和创新精神，培养表现美和创造美的能力</li><li><b>内容</b>：艺术美；社会美；科学美；自然美</li><li><b>过程</b>：感受美（起点）→ 鉴赏美 → 创造美（最高层次）</li><li><b>五育地位</b>：德育是灵魂与统帅；智育是前提和支持；体育是物质基础；美育是动力</li></ul></div></article></div></section>
+<section class="chapter" id="c5" data-no="06" data-title="学校教育制度"><div class="ch-head"><span class="ch-no">06</span><h2>学校教育制度</h2><span class="ch-meta">1 条</span></div><div class="pts"><article class="pt" data-id="c5-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>我国第一个实际执行的现代学制<span class="star">☆</span></h3><p class='txt'>1904 年 1 月，清政府以日本学制为蓝本，颁布了<strong>《奏定学堂章程》（癸卯学制）</strong>，这是我国第一个实际执行的现代学制。</p><p class='txt'>另记：学校的发展历程 P202（认真阅读）。</p></div></article></div></section>
+<section class="chapter" id="c6" data-no="07" data-title="课程"><div class="ch-head"><span class="ch-no">07</span><h2>课程</h2><span class="ch-meta">2 条</span></div><div class="pts"><article class="pt" data-id="c6-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>课程的类型<span class="star">☆</span></h3><ul class='rows'><li>学科课程 与 经验课程</li><li>分科课程 与 综合课程</li><li>必修课程 与 选修课程</li><li>显性课程 与 隐性课程</li><li>国家课程、地方课程、校本课程</li></ul></div></article><article class="pt" data-id="c6-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>课程呈现的重要载体<span class="star">☆☆</span></h3><p class='txt'><strong>课程方案、课程标准、教科书</strong>——课程的重要载体（课程呈现以上这 3 个）。</p></div></article></div></section>
+<section class="chapter" id="c7" data-no="08" data-title="教学"><div class="ch-head"><span class="ch-no">08</span><h2>教学</h2><span class="ch-meta">8 条</span></div><div class="pts"><article class="pt" data-id="c7-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学的主要作用<span class="star">☆</span></h3><ul class='rows'><li><b>①教学是促进学生全面发展的基本途径</b>：a 有助于学生道德品质的培养；b 有助于学生智力的培养；c 有助于学生身体的发展。</li><li><b>②</b>教学是提高学校教育质量的有效途径（提纲印作「学习教育质量」，按「学校教育质量」理解）。</li><li><b>③</b>教学是推动社会发展的重要手段。</li></ul></div></article><article class="pt" data-id="c7-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学的基本任务<span class="star">☆</span></h3><ul class='rows'><li>①培养学生良好的思想道德</li><li>②引导学生掌握基础知识和基本技能</li><li>③提高学生的身体健康水平</li><li>④培养学生良好的审美情趣</li><li>⑤使学生获得<strong>践行劳动教育</strong>的本领</li></ul><p class='note'>手写第 ⑤ 条写「综合劳动教育」，以提纲「践行劳动教育」为准。</p></div></article><article class="pt" data-id="c7-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学规律（以课件提纲为准 · 4 条）<span class="star">☆</span></h3><ul class='rows'><li>①教与学的辩证统一</li><li>②直接知识与间接知识相结合</li><li>③掌握知识与提高思想觉悟相统一</li><li>④掌握知识与提高能力相统一</li></ul><p class='note'>手写只记 3 条（第 3 条写「掌握知识与发展、非认知因素相统一」），已按提纲改为 4 条。</p></div></article><article class="pt" data-id="c7-4"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学原则（案例/材料分析）<span class="star">☆</span></h3><ul class='rows'><li>①方向性原则</li><li>②循序渐进原则</li><li>③因材施教原则</li><li>④伦理性原则</li></ul><p class='note'>第 4 条原图左缘被裁，已由提纲「④伦理性原则」确认。</p></div></article><article class="pt" data-id="c7-5"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>我国常用的教学方法（P283 · 以提纲为准 9 种）<span class="star">☆</span></h3><ul class='rows'><li>①讲授法 ②问答法 ③讨论法 ④练习法 ⑤演示法</li><li>⑥实验法 ⑦读书指导法 ⑧情景教学法 ⑨探究教学法</li></ul><p class='note'>手写版列了 12 种（题头写 13 个），多出案例教学法、项目教学法、任务驱动教学法，且写作「情境」；提纲未列，已按提纲 9 种为准。</p></div></article><article class="pt" data-id="c7-6"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学组织形式<span class="star">☆</span></h3><ul class='rows'><li><b>班级授课制</b>（优缺点、如何弥补的其它形式）</li><li>个别教学</li><li>复式教学</li><li>现场教学</li><li>分组教学</li><li>走班制</li></ul></div></article><article class="pt" data-id="c7-7"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学工作的基本环节（以提纲措辞为准）</h3><ul class='rows'><li><b>①备课</b>：备课程标准与备教材（用教材而不是教教材）；备学生与备教师；备教法与备学法。</li><li><b>②上课</b>：明确教学目标；用教科书而不是教教科书；建立民主、平等的师生关系；注重教学过程的生成性。</li><li><b>③</b>布置与批改作业</li><li><b>④</b>课外辅导</li><li><b>⑤</b>学业成绩评定</li></ul><p class='note'>手写版写「以教学目标为指引」「用教科书教而不是教教科书」，已按提纲措辞统一。</p></div></article><article class="pt" data-id="c7-8"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>我国中小学教学改革<span class="star">☆</span></h3><ul class='rows'><li><b>教学目标指向</b>：从「双基」走向「三维目标」「核心素养」。</li><li><b>教学组织形式</b>：从「单一」走向「多样化」。</li><li><b>教学方法</b>：从「灌输接受」为主走向以「探究实践+启发」为主。</li><li><b>教学评价</b>：指向「关注目标」与「关注价值」并重。</li></ul></div></article></div></section>
+<section class="chapter" id="c8" data-no="09" data-title="教师与学生"><div class="ch-head"><span class="ch-no">09</span><h2>教师与学生</h2><span class="ch-meta">9 条</span></div><div class="pts"><article class="pt" data-id="c8-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教师职业的特点<span class="star">☆☆</span></h3><p class='txt'>价值性、伦理性、复杂性、教育性、创造性。</p></div></article><article class="pt" data-id="c8-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教师职业的意义<span class="star">☆</span></h3><ul class='rows'><li>传播人类文明</li><li>传递社会价值</li><li>开发学生潜能</li><li>升华人生价值</li></ul></div></article><article class="pt" data-id="c8-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教师的角色</h3><ul class='rows'><li>学生发展的引导者</li><li>教学过程的组织者</li><li>共生关系的对话者</li><li>教育教学的研究者</li></ul><p class='txt'>另记：教师专业发展的内容、方式 P307（笔记只记了页码）。</p></div></article><article class="pt" data-id="c8-4"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教师专业发展的内容、方式（P307 · 网上查补）</h3><ul class='rows'><li><b>内容四条</b>：专业理想的建立；专业知识的拓展与深化（本体性知识、条件性知识、实践性知识、一般文化知识）；专业能力的提高；专业自我的形成。</li><li><b>方式（途径）</b>：师范教育；新教师入职培训；在职培训；教师自我教育（另有教师专业发展学校、同伴互助等）。</li></ul><p class='note'>笔记原页只写了「P307」没展开条目；以上按教育学权威教材 / 教招高频考点补，非原笔记文字，需对课件 P307 核。</p></div></article><article class="pt" data-id="c8-5"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>师生关系的特点<span class="star">☆☆</span></h3><ul class='rows'><li>教育教学中是<strong>主导与主体</strong>的关系。</li><li>人格上是<strong>平等</strong>的关系。</li><li>社会道德和心理层面是<strong>相互影响</strong>的关系。</li></ul></div></article><article class="pt" data-id="c8-6"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>良好师生关系的标准<span class="star">☆</span></h3><ul class='rows'><li>尊师爱生、相互配合</li><li>民主平等、和谐亲密</li><li>合作共享、共同成长</li></ul><p class='note'>出自第 7 张手写页（第九章续页）。</p></div></article><article class="pt" data-id="c8-7"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>建立良好师生关系的方法<span class="star">☆</span></h3><ul class='rows'><li>了解和研究学生</li><li>树立正确的学生观</li><li>热爱、尊重学生</li><li>不断提高自身的修养，健全人格</li></ul><p class='note'>出自第 7 张手写页（第九章续页）。</p></div></article><article class="pt" data-id="c8-8"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>学生观（P320 细读）<span class="star">☆☆</span></h3><ul class='rows'><li>学生是自我发展的主体</li><li>学生是发展着的个体</li><li>学生应当获得全面的发展</li><li>学生发展应当个性化</li></ul><p class='note'>原笔记标「☆☆ 细读 P320」，出自第 7 张手写页。</p></div></article><article class="pt" data-id="c8-9"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>学生在教育过程中的地位（判）<span class="star">☆</span></h3><ul class='rows'><li>学生是教育的对象</li><li>学生是学习、发展的主体</li></ul><p class='note'>原笔记标「☆（判）」，出自第 7 张手写页。</p></div></article></div></section>
+<section class="chapter" id="c9" data-no="K" data-title="课件提纲页（为准）"><div class="ch-head"><span class="ch-no">K</span><h2>课件提纲页（为准）</h2><span class="ch-meta">14 条</span></div><div class="pts"><article class="pt" data-id="c9-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>立德树人的社会支持作用（课件页首）</h3><ul class='rows'><li><b>社会支持作用</b>：确立社会的自觉教育意识，构建社会共育机制；发挥道德教育阵地的作用，组织开展主题教育实践活动；广泛开展社会文明实践活动，推动公民的道德实践养成；建立健康的网络空间，引导互联网企业和网民创作生产传播格调高雅、积极健康的网络作品。</li><li><b>机制</b>：建立以学校为主导，家庭、社会与学校有机衔接的协同育人机制。</li></ul><p class='note'>页首被裁，只余家庭部分末尾「……基作用（增强家庭育人意识；注重家教；建立学校、家庭和社会联合机制，加强家庭教育指导）」。</p></div></article><article class="pt" data-id="c9-2"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>德育内容（课件版 7 条）</h3><ul class='rows'><li>①世界观、人生观、价值观教育</li><li>②爱国主义、集体主义和社会主义教育</li><li>③社会主义公民意识教育</li><li>④理想信念教育</li><li>⑤道德教育</li><li>⑥民主法治教育</li><li>⑦民族教育、时代精神和中华优秀传统文化教育</li></ul><p class='note'>与手写 8 条表述不同（手写有社会主义核心价值观、品德修养、生态文明、心理健康教育）；已以提纲 7 条为准。</p></div></article><article class="pt" data-id="c9-3"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>智育、体育、美育（提纲未展开 · 已在第五章补齐）</h3><p class='txt'>提纲对三育未展开，已按教材补全<strong>内涵、目标、内容</strong>，见「人的全面发展教育」章。</p></div></article><article class="pt" data-id="c9-4"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>课程的类型（课件版）</h3><ul class='rows'><li>①学科课程 与 经验课程</li><li>②分科课程 与 课程综合</li><li>③必修课程 与 选修课程</li><li>④显性课程 与 隐性课程</li></ul><p class='note'>课件未列「国家、地方、校本课程」；手写笔记有这一组。</p></div></article><article class="pt" data-id="c9-5"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>第八次课程改革</h3><p class='txt'>第八次课程改革是在<strong>新中国成立之后</strong>。</p></div></article><article class="pt" data-id="c9-6"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学的主要作用（课件版）<span class="star">☆</span></h3><ul class='rows'><li><b>①教学是促进学生全面发展的基本途径</b>：a 有助于学生道德品质的培养；b 有助于学生智力的培养；c 有助于学生身体的发展。</li><li><b>②</b>教学是提高学习教育质量的有效途径〔课件原文如此，疑为「学校教育质量」〕。</li><li><b>③</b>教学是推动社会发展的重要手段。</li></ul></div></article><article class="pt" data-id="c9-7"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学的基本任务（课件版）<span class="star">☆</span></h3><ul class='rows'><li>①培养学生良好的思想道德</li><li>②引导学生掌握基础知识和基本技能</li><li>③提高学生的身体健康水平</li><li>④培养学生良好的审美情趣</li><li>⑤使学生获得<strong>践行劳动教育</strong>的本领</li></ul><p class='note'>手写笔记第 ⑤ 条写「综合劳动教育」，已以提纲「践行劳动教育」为准。</p></div></article><article class="pt" data-id="c9-8"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>三个最基本的教学要素</h3><p class='txt'><strong>教师、学生和教学内容</strong>是目前学界公认的三个最基本的教学要素。</p></div></article><article class="pt" data-id="c9-9"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学规律（课件版 4 条）<span class="star">☆</span></h3><ul class='rows'><li>①教与学的辩证统一</li><li>②直接知识与间接知识相结合</li><li>③掌握知识与提高思想觉悟相统一</li><li>④掌握知识与提高能力相统一</li></ul><p class='note'>手写只记 3 条（第 3 条写「掌握知识与发展、非认知因素相统一」），已以提纲 4 条为准。</p></div></article><article class="pt" data-id="c9-10"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学原则（课件版 4 条）<span class="star">☆</span></h3><ul class='rows'><li>①方向性原则</li><li>②循序渐进原则</li><li>③因材施教原则</li><li>④伦理性原则</li></ul><p class='note'>与手写前 3 条一致，第 4 条确认是「伦理性原则」。</p></div></article><article class="pt" data-id="c9-11"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学目标设计的依据</h3><p class='txt'>主要受 <strong>学生发展、教师自己的情况、教学内容、社会需求</strong> 影响。</p></div></article><article class="pt" data-id="c9-12"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>教学工作的基本环节（课件版）</h3><ul class='rows'><li><b>①备课</b>：备课程标准与备教材（用教材而不是教教材）；备学生与备教师；备教法与备学法。</li><li><b>②上课</b>：明确教学目标；用教科书而不是教教科书；建立民主、平等的师生关系；注重教学过程的生成性。</li><li><b>③</b>布置与批改作业</li><li><b>④</b>课外辅导</li><li><b>⑤</b>学业成绩评定</li></ul></div></article><article class="pt" data-id="c9-13"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>我国常用的教学方法（课件版 9 种）<span class="star">☆</span></h3><p class='txt'>①讲授法 ②问答法 ③讨论法 ④练习法 ⑤演示法 ⑥实验法 ⑦读书指导法 ⑧情景教学法 ⑨探究教学法</p><p class='note'>手写版列 12 种（题头写 13 个），多出案例、项目、任务驱动三种，已以提纲 9 种为准。</p></div></article><article class="pt" data-id="c9-14"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>影响教学组织形式选择的主要因素</h3><ul class='rows'><li>①教学内容</li><li>②课程的性质与结构</li><li>③师生比</li><li>④物……〔页底被裁〕</li></ul><p class='note'>第 ④ 条只露出「物」字，需补全原页。</p></div></article></div></section>
+<section class="chapter" id="c10" data-no="00" data-title="附：以课件提纲为准后的说明"><div class="ch-head"><span class="ch-no">00</span><h2>附：以课件提纲为准后的说明</h2><span class="ch-meta">1 条</span></div><div class="pts"><article class="pt" data-id="c10-1"><button class="dot" aria-label="标记已掌握"></button><div class="body"><h3>规则与仍待补的点</h3><ul class='rows'><li><b>排版口径</b>：7 张手写笔记与印刷课件提纲页冲突时一律以提纲为准（德育 7 条、教学方法 9 种、教学规律 4 条、践行劳动教育、教学环节措辞、教学原则第 4 条伦理性原则）。</li><li><b>提纲未覆盖、仍按手写</b>：一～四章、第六章、第九章（含第 7 张手写页：良好师生关系标准/方法、学生观 P320、学生地位）、课程载体、教学组织形式、教学改革；智育/体育/美育按教材补全（非提纲原文）。</li><li><b>提纲被裁缺</b>：页首家庭奠基作用前半、<b>影响教学组织形式选择的主要因素第④条</b>（只余「④物」）、教育的人口功能右缘末字（提纲未涉及），需看你原纸/教材补。</li><li><b>非提纲来源</b>：教师专业发展（P307）条目来自网上权威教材，课件提纲页未涉及，考试前请对教材 P307 核一眼。</li></ul></div></article></div></section>
+    </div>
+    <p class="empty" id="empty">没有匹配的要点，换个词试试。</p>
+  </main>
+</div>
+<script>
+(function(){
+  var DECKS = ['review', 'notes'];
+  var KEY = 'xixi-review-decks-v1';
+  var ACTIVE_KEY = 'xixi-review-active-deck';
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { store = {}; }
+  DECKS.forEach(function(d){ if (!store[d]) store[d] = {}; });
+
+  var deckEls = {};
+  DECKS.forEach(function(d){ deckEls[d] = document.getElementById('deck-' + d); });
+  var toc = document.getElementById('toc');
+  var doneN = document.getElementById('doneN');
+  var allN = document.getElementById('allN');
+  var meter = document.getElementById('meterFill');
+  var quizBtn = document.getElementById('quizBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var q = document.getElementById('q');
+  var empty = document.getElementById('empty');
+  var deckBtns = Array.prototype.slice.call(document.querySelectorAll('.deck-btn'));
+  var observer = null;
+
+  var active = 'notes';
+  try { active = localStorage.getItem(ACTIVE_KEY) || 'notes'; } catch(e) {}
+  if (DECKS.indexOf(active) === -1) active = 'notes';
+
+  function pts(d){ return Array.prototype.slice.call(deckEls[d].querySelectorAll('.pt')); }
+  function chapters(d){ return Array.prototype.slice.call(deckEls[d].querySelectorAll('.chapter')); }
+  function state(d){ return store[d]; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+
+  function countProgress(d){
+    var ps = pts(d);
+    return { done: ps.filter(function(p){ return p.classList.contains('done'); }).length, all: ps.length };
+  }
+  function renderProgress(){
+    var c = countProgress(active);
+    doneN.textContent = c.done;
+    allN.textContent = c.all;
+    meter.style.width = (c.all ? Math.round(c.done / c.all * 100) : 0) + '%';
+    chapters(active).forEach(function(ch){
+      var n = ch.querySelectorAll('.pt').length;
+      var dn = ch.querySelectorAll('.pt.done').length;
+      var link = toc.querySelector('a[href="#' + ch.id + '"] .c');
+      if (link) link.textContent = dn + '/' + n;
+    });
+  }
+  function buildToc(){
+    toc.innerHTML = '';
+    chapters(active).forEach(function(ch){
+      var a = document.createElement('a');
+      a.href = '#' + ch.id;
+      a.innerHTML = '<span>' + ch.dataset.title + '</span><span class="c">0/0</span>';
+      var no = ch.dataset.no;
+      var pre = /^[0-9]+$/.test(no) && no !== '00' ? (no === '01' ? '第一章 ' : '第' + parseInt(no, 10) + '章 ') : '';
+      a.title = pre + ch.dataset.title;
+      toc.appendChild(a);
+    });
+    if (observer) observer.disconnect();
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) {
+            Array.prototype.slice.call(toc.querySelectorAll('a')).forEach(function(l){
+              l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      chapters(active).forEach(function(ch){ observer.observe(ch); });
+    }
+  }
+  function sync(){
+    pts(active).forEach(function(p){ p.classList.toggle('done', !!state(active)[p.dataset.id]); });
+    renderProgress();
+  }
+  function toggle(p){
+    var st = state(active), id = p.dataset.id;
+    if (st[id]) delete st[id]; else st[id] = true;
+    p.classList.toggle('done', !!st[id]);
+    save(); renderProgress();
+  }
+  function exitQuiz(){
+    document.body.classList.remove('quiz');
+    quizBtn.setAttribute('aria-pressed', 'false');
+    quizBtn.textContent = '遮挡自测';
+    pts(active).forEach(function(p){ p.classList.remove('open'); });
+  }
+  function clearSearch(){
+    q.value = '';
+    document.body.classList.remove('no-result');
+    chapters('review').concat(chapters('notes')).forEach(function(ch){ ch.style.display = ''; });
+    deckEls.review.querySelectorAll('.pt').forEach(function(p){ p.style.display = ''; });
+    deckEls.notes.querySelectorAll('.pt').forEach(function(p){ p.style.display = ''; });
+  }
+  function applySearch(){
+    var kw = q.value.trim().toLowerCase();
+    var hitTotal = 0;
+    chapters(active).forEach(function(ch){
+      var shown = 0;
+      Array.prototype.slice.call(ch.querySelectorAll('.pt')).forEach(function(p){
+        var ok = !kw || p.textContent.toLowerCase().indexOf(kw) !== -1;
+        p.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      ch.style.display = shown ? '' : 'none';
+      hitTotal += shown;
+    });
+    document.body.classList.toggle('no-result', hitTotal === 0);
+    empty.textContent = '没有匹配「' + q.value.trim() + '」的要点，换个词试试。';
+  }
+  function setDeck(d){
+    if (DECKS.indexOf(d) === -1) return;
+    active = d;
+    try { localStorage.setItem(ACTIVE_KEY, d); } catch(e){}
+    DECKS.forEach(function(x){ deckEls[x].classList.toggle('on', x === d); });
+    deckBtns.forEach(function(b){ b.classList.toggle('on', b.dataset.deck === d); });
+    exitQuiz();
+    clearSearch();
+    buildToc();
+    sync();
+    window.scrollTo(0, 0);
+  }
+
+  // 绑定每版卡片
+  DECKS.forEach(function(d){
+    pts(d).forEach(function(p){
+      p.querySelector('.dot').addEventListener('click', function(e){
+        e.stopPropagation();
+        if (d !== active) return;
+        toggle(p);
+      });
+      p.querySelector('.body').addEventListener('click', function(){
+        if (d === active && document.body.classList.contains('quiz')) p.classList.toggle('open');
+      });
+    });
+  });
+  deckBtns.forEach(function(b){ b.addEventListener('click', function(){ setDeck(b.dataset.deck); }); });
+
+  quizBtn.addEventListener('click', function(){
+    var on = document.body.classList.toggle('quiz');
+    quizBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    quizBtn.textContent = on ? '退出遮挡' : '遮挡自测';
+    if (!on) pts(active).forEach(function(p){ p.classList.remove('open'); });
+  });
+  resetBtn.addEventListener('click', function(){
+    var st = state(active);
+    if (!Object.keys(st).length) return;
+    store[active] = {};
+    pts(active).forEach(function(p){ p.classList.remove('done', 'open'); });
+    save(); renderProgress();
+  });
+  q.addEventListener('input', function(){ applySearch(); });
+  setDeck(active);
+})();
+</script>
+</body>
+</html>
